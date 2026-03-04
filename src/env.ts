@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-/**
- * Environment schema
- */
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "production", "test"])
@@ -15,6 +12,7 @@ const envSchema = z.object({
     }
     return parsed;
   }),
+  CLIENT_URL: z.string({ error: "CLIENT_URL is required" }),
 
   //   JWT_SECRET: z
   //     .string({
@@ -23,9 +21,6 @@ const envSchema = z.object({
   //     .min(10, "JWT_SECRET must be at least 10 characters"),
 });
 
-/**
- * Parse environment variables
- */
 const parsedEnv = envSchema.safeParse(process.env);
 
 if (!parsedEnv.success) {
@@ -38,12 +33,6 @@ if (!parsedEnv.success) {
   process.exit(1);
 }
 
-/**
- * Fully typed environment object
- */
 export const env = parsedEnv.data;
 
-/**
- * Type inference
- */
 export type Env = z.infer<typeof envSchema>;

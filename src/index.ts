@@ -5,10 +5,16 @@ import express, {
 } from "express";
 import cors from "cors";
 import { env } from "./env";
+import morgan from "morgan";
 
 let app: Application = express();
 
 const PORT = env.PORT;
+
+// log http requests to console
+if (env.NODE_ENV === "development") {
+  app.use(morgan("dev"));
+}
 
 // cross-origin resource sharing (CORS) middleware
 // credentials: true allows cookies to be sent with requests

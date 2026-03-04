@@ -4,12 +4,19 @@ import express, {
   type Response,
 } from "express";
 import cors from "cors";
-import { env } from "./env";
 import morgan from "morgan";
+import helmet from "helmet";
+import cookieParser from "cookie-parser";
+import { env } from "./env";
 
 let app: Application = express();
 
 const PORT = env.PORT;
+
+app.use(helmet()); // Security middleware to set various HTTP headers for app security
+app.use(express.json()); // Middleware to parse JSON bodies
+app.use(express.urlencoded({ extended: true })); // Middleware to parse URL-encoded bodies
+app.use(cookieParser()); // Middleware to parse cookies
 
 // log http requests to console
 if (env.NODE_ENV === "development") {
